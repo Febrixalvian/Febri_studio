@@ -1,0 +1,97 @@
+:root{--bg:#F9F9F8;--stone:#E5E4E0;--ink:#1C1C1C}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.7 "Helvetica Neue",Helvetica,Arial,sans-serif}
+h1,h2,h3,.nama{font-family:"Plus Jakarta Sans",sans-serif;font-weight:500;line-height:1.2}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;object-fit:cover}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+header,main,footer{max-width:1200px;margin:auto;padding-inline:clamp(20px,5vw,48px)}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:24px}
+.nama{font-weight:700;letter-spacing:.12em}
+nav{display:flex;gap:24px}
+section{padding-block:clamp(48px,9vw,112px);border-top:1px solid var(--stone)}
+.hero{border:0;padding-top:48px}
+h1{font-size:clamp(2.2rem,6vw,4.6rem);max-width:16ch;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.5vw,2.4rem);margin-bottom:28px}
+#sub{margin:24px 0}
+.aksi{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 24px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);font-weight:400}
+.btn.garis{background:none;color:var(--ink)}
+#fotoHero{margin-top:56px;aspect-ratio:16/8}
+#filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+#filter button{padding:6px 18px;border:1px solid var(--stone)}
+#filter button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
+.kartu{text-align:left;overflow:hidden}
+.kartu img{aspect-ratio:4/5;margin-bottom:14px;transition:opacity .3s}
+.kartu:hover img{opacity:.85}
+.bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;margin-bottom:56px;align-items:start}
+.bio img{aspect-ratio:4/5}
+#profil,#riwayat,#software{max-width:65ch;margin:20px 0}
+#riwayat{list-style:none}
+@media(max-width:700px){.bio{grid-template-columns:1fr}}
+#layanan article{border-top:1px solid var(--ink);padding-top:16px}
+footer{padding-block:32px;font-size:.85rem}
+dialog{margin:auto;border:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000c}
+#modal{width:min(900px,94vw);max-height:90vh;padding:clamp(20px,4vw,40px)}
+.tutup{position:sticky;top:0;float:right;background:var(--stone);width:40px;height:40px;z-index:1}
+#detail h2{margin-right:52px}
+.galeri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;clear:both}
+.galeri button:first-child{grid-column:1/-1}
+.galeri img{aspect-ratio:4/3;height:100%}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin:28px 0;padding-block:20px;border-block:1px solid var(--stone)}
+dt{font-size:.75rem;opacity:.6}
+#detail p{margin-bottom:24px}
+#lightbox{background:none;max-width:96vw;max-height:94vh;overflow:hidden}
+#lightbox img{max-width:92vw;max-height:88vh;width:auto;object-fit:contain}
+#lightbox .tutup{position:absolute;right:0}
+.geser{position:absolute;top:45%;background:var(--bg);width:40px;height:48px;font-size:1.6rem}
+.kiri{left:0}.kanan{right:0}
+#galat{background:#ffe9b0;padding:16px;text-align:center}
+
+body{background:#F6F6F5}
+main{max-width:1280px;padding:8px}
+section{border:0;padding:clamp(48px,8vw,96px) clamp(16px,4vw,48px)}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;color:#fff;padding-block:24px 40px;min-height:640px;display:flex;flex-direction:column}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0006,#000b);z-index:-1}
+#slide{position:absolute;inset:0;overflow:hidden;z-index:-2}
+#slide div{display:flex;height:100%;transition:transform 1s ease}
+#slide img{flex:0 0 100%;height:100%}
+#titik{display:flex;gap:8px;justify-content:center;margin-top:24px}
+#titik button{width:10px;height:10px;border-radius:99px;background:#fff6}
+#titik button[aria-current=true]{width:28px;background:#fff}
+.hero header{padding:0;margin:0;max-width:none;display:block}
+.hero nav{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hero h1.nama{margin:auto 0 24px;max-width:none;font-size:clamp(2.6rem,11.5vw,9rem);font-weight:700;letter-spacing:-.05em;line-height:.9;text-transform:lowercase}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;align-items:start}
+#headline{font:500 clamp(1.3rem,2.4vw,1.9rem)/1.25 "Plus Jakarta Sans",sans-serif;max-width:22ch}
+.hero .dua{display:block}
+#sub{margin:20px 0 0;text-align:center}
+.pil{margin-top:32px;justify-content:center}
+.btn{border-radius:99px}
+.hero .btn,.btn.terang{background:#fff;color:#1C1C1C;border-color:#fff}
+.hero .btn.garis{background:none;color:#fff}
+#besar{font:500 clamp(1.5rem,3vw,2.3rem)/1.2 "Plus Jakarta Sans",sans-serif}
+#proyek{padding-top:0}
+.kartu{flex:0 0 min(82%,360px);scroll-snap-align:start}
+.kartu img{aspect-ratio:4/3;border-radius:14px}
+#filter button,.panah button{border-radius:99px}
+.panah{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.panah button{border:1px solid var(--ink);width:56px;height:40px}
+#statistik{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:64px}
+#statistik:empty{display:none}
+#statistik strong{font:500 2.6rem "Plus Jakarta Sans",sans-serif}
+#layananBlok{background:#242424;color:#F9F9F8;border-radius:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px;align-items:center}
+.tumpuk img{border-radius:16px;aspect-ratio:4/3}
+#layanan{display:grid;gap:12px;margin:-48px 24px 0 0;position:relative}
+#layanan article{background:#F9F9F8;color:#1C1C1C;border:0;border-radius:12px;padding:16px 20px;box-shadow:0 8px 24px #0004}
+.bio img,.galeri img{border-radius:14px}
+dialog{border-radius:18px}
+#lightbox{border-radius:0}
+@media(max-width:700px){#layanan{margin-right:0}.hero{min-height:600px}}
+.galeri button:first-child img{aspect-ratio:16/10}
+
+.video{width:100%;aspect-ratio:16/9;border-radius:14px;margin-top:8px;background:#1c1c1c;display:block}

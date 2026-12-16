@@ -1,0 +1,88 @@
+(function () {
+  const $ = s => document.querySelector(s);
+  if (typeof DATA === "undefined") { $("#galat").hidden = false; return; }
+  const el = (tag, props = {}, ...anak) => { const e = Object.assign(document.createElement(tag), props); e.append(...anak.filter(Boolean)); return e; };
+  const link = (teks, href, cls = "btn garis") => el("a", { textContent: teks, href, className: cls, target: "_blank", rel: "noopener" });
+  const { profil: p, kontak: k, layanan, proyek } = DATA;
+
+  $(".nama").textContent = p.nama;
+  $("#headline").textContent = p.headline;
+  $("#sub").textContent = p.subheadline;
+  const gambar = [].concat(p.fotoHero), rel = el("div", {}, ...gambar.map(src => el("img", { src, alt: "" })));
+  $("#slide").append(rel);
+  let aktif = 0, jam;
+  function ke(n) {
+    aktif = (n + gambar.length) % gambar.length;
+    rel.style.transform = "translateX(-" + aktif * 100 + "%)";
+    [...$("#titik").children].forEach((t, j) => t.setAttribute("aria-current", j === aktif));
+    clearTimeout(jam);
+    if (gambar.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) jam = setTimeout(() => ke(aktif + 1), (p.jedaSlide || 5) * 1000);
+  }
+  if (gambar.length > 1) gambar.forEach((_, j) => $("#titik").append(el("button", { ariaLabel: "Foto " + (j + 1), onclick: () => ke(j) })));
+  ke(0);
+  $("#profil").textContent = p.tentang;
+  $("footer").textContent = "© " + new Date().getFullYear() + " " + p.nama;
+  layanan.forEach(l => $("#layanan").append(el("article", {}, el("h3", { textContent: l.judul }), el("p", { textContent: l.isi }))));
+
+  const bio = DATA.biodata;
+  $("#bioFoto").src = bio.foto;
+  $("#bioNama").textContent = bio.namaLengkap;
+  $("#bioPeran").textContent = bio.peran;
+  bio.riwayat.forEach(r => $("#riwayat").append(el("li", { textContent: r })));
+  $("#software").textContent = "Software: " + bio.software;
+  if (bio.cv) $("#cv").href = bio.cv; else $("#cv").hidden = true;
+
+  const h = DATA.beranda;
+  $("#kecil").textContent = h.pengantarKecil;
+  $("#besar").textContent = h.pengantarBesar;
+  $("#judulLayanan").textContent = h.judulLayanan;
+  $("#fotoLayanan").src = h.fotoLayanan;
+  h.statistik.filter(x => x.angka).forEach(x => $("#statistik").append(el("div", {}, el("strong", { textContent: x.angka }), el("p", { textContent: x.keterangan }))));
+  const geser = arah => $("#grid").scrollBy({ left: arah * $("#grid").clientWidth * .8, behavior: "smooth" });
+  $("#mundur").onclick = () => geser(-1);
+  $("#maju").onclick = () => geser(1);
+
+  const wa = k.whatsapp ? "https://wa.me/" + k.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(k.pesanWhatsapp) : "";
+  const tombolWa = $(".wa");
+  if (wa) Object.assign(tombolWa, { href: wa, target: "_blank", rel: "noopener" }); else tombolWa.hidden = true;
+  [["WhatsApp", wa], ["Email", k.email && "mailto:" + k.email], ["Instagram", k.instagram], ["LinkedIn", k.linkedin], ["Behance / Pinterest", k.behance]]
+    .forEach(([t, h]) => h && $("#sosial").append(link(t, h)));
+  if (!$("#sosial").children.length) $("#sosial").textContent = "Isi kontak di data.js agar tombol muncul di sini.";
+
+  function tampil(kat) {
+    $("#grid").replaceChildren(...proyek.filter(x => kat === "Semua" || x.kategori === kat).map(x =>
+      el("button", { className: "kartu", onclick: () => buka(x) },
+        el("img", { src: x.foto[0], alt: x.judul, loading: "lazy" }),
+        el("h3", { textContent: x.judul }),
+        el("p", { textContent: [x.lokasi, x.tahun].filter(Boolean).join(" · ") }))));
+    document.querySelectorAll("#filter button").forEach(b => b.setAttribute("aria-pressed", b.textContent === kat));
+  }
+  ["Semua", ...new Set(proyek.map(x => x.kategori))].forEach(t => $("#filter").append(el("button", { textContent: t, onclick: () => tampil(t) })));
+  tampil("Semua");
+
+
+  let foto = [], i = 0;
+  const lb = $("#lightbox"), modal = $("#modal");
+  const lihat = n => { i = (n + foto.length) % foto.length; lb.querySelector("img").src = foto[i]; };
+  function buka(x) {
+    foto = x.foto;
+    const info = [["Lokasi", x.lokasi], ["Luas", x.luas], ["Tahun", x.tahun], ["Peran Saya", x.peran]]
+      .filter(r => r[1]).map(([a, b]) => el("div", {}, el("dt", { textContent: a }), el("dd", { textContent: b })));
+    $("#detail").replaceChildren(...[
+      el("h2", { textContent: x.judul }),
+      el("div", { className: "galeri" }, ...foto.map((f, n) => el("button", { onclick: () => { lihat(n); lb.showModal(); } }, el("img", { src: f, alt: x.judul + " foto " + (n + 1) })))),
+      x.video ? el("video", { className: "video", src: x.video, controls: true, preload: "metadata", playsInline: true, poster: x.foto[0] }) : null,
+      el("dl", {}, ...info),
+      el("p", { textContent: x.deskripsi }),
+      x.pdf && x.pdf !== "#" ? link("See more", x.pdf, "btn") : null].filter(Boolean));
+    modal.showModal(); modal.scrollTop = 0;
+    modal.addEventListener("close", () => modal.querySelectorAll("video").forEach(v => v.pause()), { once: true });
+  }
+  document.querySelectorAll("dialog").forEach(d => {
+    d.querySelector(".tutup").onclick = () => d.close();
+    d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  });
+  $(".kiri").onclick = () => lihat(i - 1);
+  $(".kanan").onclick = () => lihat(i + 1);
+  lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") lihat(i - 1); if (e.key === "ArrowRight") lihat(i + 1); });
+})();
