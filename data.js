@@ -21,7 +21,7 @@ const DATA = {
     fotoLayanan: "foto/layanan.jpg", // foto di blok gelap
     // Angka besar. Isi HANYA dengan angka asli. Selama "angka" kosong, tidak tampil.
     statistik: [
-      { angka: "10+", keterangan: "Proyek selesai" },
+      { angka: "30+", keterangan: "Proyek selesai" },
       { angka: "5.000 m²", keterangan: "Luas bangunan dirancang" },
       { angka: "5", keterangan: "Tahun pengalaman" }
   ]

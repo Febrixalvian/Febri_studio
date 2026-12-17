@@ -82,6 +82,7 @@
     d.querySelector(".tutup").onclick = () => d.close();
     d.addEventListener("click", e => { if (e.target === d) d.close(); });
   });
+  lb.querySelector("img").addEventListener("contextmenu", e => e.preventDefault());
   $(".kiri").onclick = () => lihat(i - 1);
   $(".kanan").onclick = () => lihat(i + 1);
   lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") lihat(i - 1); if (e.key === "ArrowRight") lihat(i + 1); });

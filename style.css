@@ -37,7 +37,7 @@ footer{padding-block:32px;font-size:.85rem}
 dialog{margin:auto;border:0;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#000c}
 #modal{width:min(900px,94vw);max-height:90vh;padding:clamp(20px,4vw,40px)}
-.tutup{position:sticky;top:0;float:right;background:var(--stone);width:40px;height:40px;z-index:1}
+.tutup{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:44px;height:44px;z-index:3}
 #detail h2{margin-right:52px}
 .galeri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;clear:both}
 .galeri button:first-child{grid-column:1/-1}
@@ -47,9 +47,9 @@ dt{font-size:.75rem;opacity:.6}
 #detail p{margin-bottom:24px}
 #lightbox{background:none;max-width:96vw;max-height:94vh;overflow:hidden}
 #lightbox img{max-width:92vw;max-height:88vh;width:auto;object-fit:contain}
-#lightbox .tutup{position:absolute;right:0}
-.geser{position:absolute;top:45%;background:var(--bg);width:40px;height:48px;font-size:1.6rem}
-.kiri{left:0}.kanan{right:0}
+#lightbox .tutup{position:absolute;top:12px;right:12px;margin:0}
+.geser{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;z-index:2}
+.kiri{left:12px}.kanan{right:12px}
 #galat{background:#ffe9b0;padding:16px;text-align:center}
 
 body{background:#F6F6F5}
@@ -95,3 +95,11 @@ dialog{border-radius:18px}
 .galeri button:first-child img{aspect-ratio:16/10}
 
 .video{width:100%;aspect-ratio:16/9;border-radius:14px;margin-top:8px;background:#1c1c1c;display:block}
+
+.wmwrap{position:relative;display:inline-block;line-height:0}
+.wm{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='150'%20height='150'%3E%3Cg%20transform='rotate%28-45%2075%2075%29'%20font-family='Helvetica%2CArial%2Csans-serif'%20font-size='13'%20font-weight='600'%20text-anchor='middle'%3E%3Ctext%20x='76'%20y='80'%20fill='%23000'%20fill-opacity='.55'%3E%C2%A9%202026%20febri%20studio.%3C/text%3E%3Ctext%20x='75'%20y='79'%20fill='%23fff'%3E%C2%A9%202026%20febri%20studio.%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0/150px 150px repeat;opacity:.3;pointer-events:none;user-select:none}
+.tutup,.geser{display:grid;place-items:center;padding:0;border:0;border-radius:50%;cursor:pointer;color:#fff;background:rgba(28,28,28,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);transition:background .2s,transform .2s}
+.tutup:hover{background:rgba(28,28,28,.9);transform:scale(1.08)}
+.geser:hover{background:rgba(28,28,28,.9);transform:translateY(-50%) scale(1.08)}
+.tutup:focus-visible,.geser:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:700px){.geser{width:42px;height:42px}.tutup{width:40px;height:40px}}

@@ -47,7 +47,8 @@ Taruh video MP4 (format H.264) di folder `video`, lalu tulis `video: "video/nama
 4. Ganti nama alamat di pengaturan domain.
 5. Setiap selesai mengubah isi, upload ulang folder di menu **Deploys** pada website yang sama.
 
-## 4. Pratinjau saat link dibagikan (sekali saja, setelah online)
-Di `index.html`, cari baris `og:image` dan ganti `GANTI-ALAMAT-WEBMU` dengan nama alamat Netlify kamu, contoh:
-`https://febristudio.netlify.app/foto/og.jpg`
-Gambar pratinjaunya adalah `foto/og.jpg` (ukuran 1200x630). Ganti file itu kalau ingin gambar lain.
+## 4. Pratinjau saat link dibagikan
+Sudah diatur ke https://febri-studio.netlify.app. Gambar pratinjaunya adalah `foto/og-febri-studio.jpg` (1200x630, di bawah 300 KB). Kalau ingin menggantinya, pakai nama file baru (misalnya `og-2.jpg`) dan ubah alamatnya di `index.html`, karena WhatsApp menyimpan gambar lama berdasarkan nama file.
+
+## 5. Watermark
+Setiap foto yang dibuka besar (lightbox) menampilkan tulisan "© 2026 febri studio." di pojok kanan bawah. Untuk mengubah tulisannya, edit teks di dalam `<span class="wm">` pada `index.html`.
