@@ -42,6 +42,9 @@ const DATA = {
     software: "SketchUp, AutoCAD, ArchiCAD, Enscape, V-Ray, Lumion", // software
     cv: "https://drive.google.com/file/d/1FuGMGQNDcno7mIVgiIXooAn6kj_K779j/view?usp=sharing" // link CV Google Drive; kosong = tombol tersembunyi
   },
+  // Penghitung kunjungan (GoatCounter). Isi kode nama akunmu; kosongkan "" untuk mematikan.
+  analitik: "febri",
+
   kontak: {
     whatsapp: "62895366112016", // awali 62, tanpa + spasi atau 0
     pesanWhatsapp: "Halo, saya ingin konsultasi desain.", // pesan otomatis

@@ -3,7 +3,10 @@
   if (typeof DATA === "undefined") { $("#galat").hidden = false; return; }
   const el = (tag, props = {}, ...anak) => { const e = Object.assign(document.createElement(tag), props); e.append(...anak.filter(Boolean)); return e; };
   const link = (teks, href, cls = "btn garis") => el("a", { textContent: teks, href, className: cls, target: "_blank", rel: "noopener" });
-  const { profil: p, kontak: k, layanan, proyek } = DATA;
+  if (DATA.analitik) { const g = document.createElement("script"); g.async = true; g.src = "//gc.zgo.at/count.js"; g.dataset.goatcounter = "https://" + DATA.analitik + ".goatcounter.com/count"; document.head.append(g); }
+  const { profil: p, kontak: k, layanan } = DATA;
+  // Proyek diurutkan otomatis: tahun terbaru di depan (urutan di data.js tidak berpengaruh).
+  const proyek = [...DATA.proyek].sort((a, b) => (parseInt(b.tahun) || 0) - (parseInt(a.tahun) || 0));
 
   $(".nama").textContent = p.nama;
   $("#headline").textContent = p.headline;

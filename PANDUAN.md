@@ -52,3 +52,6 @@ Sudah diatur ke https://febri-studio.netlify.app. Gambar pratinjaunya adalah `fo
 
 ## 5. Watermark
 Setiap foto yang dibuka besar (lightbox) menampilkan tulisan "© 2026 febri studio." di pojok kanan bawah. Untuk mengubah tulisannya, edit teks di dalam `<span class="wm">` pada `index.html`.
+
+## 6. Penghitung kunjungan
+Memakai GoatCounter. Lihat angkanya di https://febri.goatcounter.com (login). Kode nama ada di `data.js` pada baris `analitik`. Kosongkan `""` untuk mematikan. Hitungan baru mulai sejak situs versi ini tayang.
