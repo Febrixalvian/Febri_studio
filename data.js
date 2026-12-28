@@ -45,6 +45,9 @@ const DATA = {
   // Penghitung kunjungan (GoatCounter). Isi kode nama akunmu; kosongkan "" untuk mematikan.
   analitik: "febri",
 
+  // Efek halus saat digulir. true = nyala, false = mati.
+  efekGulir: true,
+
   kontak: {
     whatsapp: "62895366112016", // awali 62, tanpa + spasi atau 0
     pesanWhatsapp: "Halo, saya ingin konsultasi desain.", // pesan otomatis

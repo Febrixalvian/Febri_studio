@@ -52,6 +52,7 @@
     .forEach(([t, h]) => h && $("#sosial").append(link(t, h)));
   if (!$("#sosial").children.length) $("#sosial").textContent = "Isi kontak di data.js agar tombol muncul di sini.";
 
+  let sesudahTampil = () => {};
   function tampil(kat) {
     $("#grid").replaceChildren(...proyek.filter(x => kat === "Semua" || x.kategori === kat).map(x =>
       el("button", { className: "kartu", onclick: () => buka(x) },
@@ -59,9 +60,44 @@
         el("h3", { textContent: x.judul }),
         el("p", { textContent: [x.lokasi, x.tahun].filter(Boolean).join(" · ") }))));
     document.querySelectorAll("#filter button").forEach(b => b.setAttribute("aria-pressed", b.textContent === kat));
+    sesudahTampil();
   }
   ["Semua", ...new Set(proyek.map(x => x.kategori))].forEach(t => $("#filter").append(el("button", { textContent: t, onclick: () => tampil(t) })));
   tampil("Semua");
+
+  // Efek halus saat digulir (fade-up, muncul berurutan, foto terbuka, garis menggambar, angka naik).
+  // Mati otomatis jika pengunjung memilih "kurangi gerakan"; matikan manual lewat efekGulir: false di data.js.
+  if (DATA.efekGulir !== false && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting || (e.intersectionRatio < .15 && !e.target.classList.contains("tirai"))) return;
+      io.unobserve(e.target);
+      e.target.classList.add("tampak");
+      if (e.target.matches("#statistik > div")) hitung(e.target.querySelector("strong"));
+    }), { threshold: [0, .15], rootMargin: "0px 0px -6% 0px" });
+    const pantau = (daftar, kelas = "ef") => daftar.forEach((n, j) => {
+      if (n.classList.contains(kelas)) return;
+      n.classList.add(kelas); n.style.setProperty("--d", Math.min(j, 5)); io.observe(n);
+    });
+    const grup = (sel, kelas) => document.querySelectorAll(sel).forEach((_, j, a) => j === 0 && pantau([...a], kelas));
+    function hitung(n) {
+      const m = n.textContent.match(/^(\D*)([\d.,]+)(.*)$/);
+      if (!m) return;
+      const akhir = parseFloat(m[2].replace(/\./g, "").replace(",", ".")); if (!akhir) return;
+      const mulai = performance.now(), lama = 1400;
+      const langkah = t => {
+        const r = Math.min((t - mulai) / lama, 1), v = Math.round(akhir * (1 - Math.pow(1 - r, 3)));
+        n.textContent = m[1] + v.toLocaleString("id-ID") + m[3];
+        if (r < 1) requestAnimationFrame(langkah);
+      };
+      n.textContent = m[1] + "0" + m[3]; requestAnimationFrame(langkah);
+    }
+    ["#proyek h2", "#filter", ".intro p", "#statistik > div", "#judulLayanan", "#layananBlok .btn", "#layanan article",
+      "#tentang h2", ".bio > div > *", "#kontak h2", "#kontak .aksi"].forEach(sel => pantau([...document.querySelectorAll(sel)]));
+    pantau([...document.querySelectorAll("#fotoLayanan, #bioFoto")], "tirai");
+    pantau([...document.querySelectorAll("#grid .kartu")]);
+    sesudahTampil = () => pantau([...document.querySelectorAll("#grid .kartu")]);
+    document.documentElement.classList.add("efek");
+  }
 
 
   let foto = [], i = 0;

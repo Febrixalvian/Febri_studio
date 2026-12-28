@@ -55,3 +55,6 @@ Setiap foto yang dibuka besar (lightbox) menampilkan tulisan "© 2026 febri stud
 
 ## 6. Penghitung kunjungan
 Memakai GoatCounter. Lihat angkanya di https://febri.goatcounter.com (login). Kode nama ada di `data.js` pada baris `analitik`. Kosongkan `""` untuk mematikan. Hitungan baru mulai sejak situs versi ini tayang.
+
+## 7. Efek gulir
+Efek halus saat halaman digulir (muncul perlahan, foto terbuka, angka naik). Matikan dengan `efekGulir: false` di `data.js`. Otomatis mati untuk pengunjung yang memilih "kurangi gerakan" di perangkatnya.
