@@ -27,7 +27,7 @@ const DATA = {
   ]
   },
   biodata: {
-    foto: "foto/profil.jpg", // foto dirimu
+    foto: "foto/profil-2.jpg", // foto dirimu
     namaLengkap: "Febri Wahfiudin Alfian", // nama lengkap
     peran: "Desainer Arsitektur & Interior", // sebutan profesimu
     riwayat: [
